@@ -280,7 +280,7 @@ class HLedger(MetaLedger):
         return subprocess.check_output(cmd, universal_newlines=True)
 
     def check_transaction_by_id(self, key, value):
-        cmd = ["reg", "tag:%s=%s" % (key, Converter.clean_id(value))]
+        cmd = ["reg", "-E", "tag:%s=%s" % (key, Converter.clean_id(value))]
         return self.run(cmd) != ""
 
     def load_payees(self):
