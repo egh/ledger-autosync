@@ -120,7 +120,7 @@ def test_investments(ofx):
         == """2012/07/20 YOU BOUGHT
   Foo  100.00000 INTC @ $25.635000000
   ; ofxid: 7776.01234567890.0123456789020201120120720
-  Assets:Unknown  -$2563.50
+  Assets:Unknown  -$2571.45
   Expenses:Commission  $7.95
 """
     )
@@ -130,7 +130,7 @@ def test_investments(ofx):
         == """2012/07/27 Foo: buystock
   Foo  128.00000 SDRL @ $39.390900000
   ; ofxid: 7776.01234567890.0123456789020901120120727
-  Assets:Unknown  -$5042.04
+  Assets:Unknown  -$5049.99
   Expenses:Commission  $7.95
 """
     )
@@ -164,7 +164,7 @@ def test_fee(ofx):
         == """2020/05/22=2020/05/26 SELL
   Foo  -1.0 "Z9977810Z" @ $8.27
   ; ofxid: 7776.01234567890.987654321
-  Assets:Unknown  $8.25
+  Assets:Unknown  $7.25
   Expenses:Fees  $0.02
   Expenses:Commission  $1.00
 """
@@ -236,7 +236,7 @@ def test_quote_commodity(ofx):
         == """2012/07/20 YOU BOUGHT
   Foo  100.00000 INTC @ $25.635000000
   ; ofxid: 7776.01234567890.0123456789020201120120720
-  Assets:Unknown  -$2563.50
+  Assets:Unknown  -$2571.45
   Expenses:Commission  $7.95
 """
     )

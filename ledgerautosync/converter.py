@@ -583,7 +583,9 @@ class OfxConverter(Converter):
             Posting(
                 acct2,
                 Amount(
-                    txn.units * txn.unit_price + txn.fees, self.currency, reverse=True
+                    txn.units * txn.unit_price + txn.fees + txn.commission,
+                    self.currency,
+                    reverse=True,
                 ),
             )
         )
