@@ -19,6 +19,7 @@
 
 import codecs
 import csv
+import io
 import logging
 
 from ofxparse import OfxParser, OfxParserException
@@ -183,17 +184,12 @@ class CsvSynchronizer(Synchronizer):
             return self.lgr.check_transaction_by_id("csvid", converter.get_csv_id(row))
 
     def parse_file(self, path, accountname=None, unknownaccount=None):
-        with open(path) as f:
-            has_bom = f.read(3) == codecs.BOM_UTF8
-            if not (has_bom):
-                f.seek(0)
-            else:
-                f.seek(3)
+        with open(path, "rb") as raw, io.TextIOWrapper(
+            raw,
+            encoding="utf-8-sig" if raw.peek(3).startswith(codecs.BOM_UTF8) else None,
+        ) as f:
             dialect = csv.Sniffer().sniff(f.readline())
-            if not (has_bom):
-                f.seek(0)
-            else:
-                f.seek(3)
+            f.seek(0)
             dialect.skipinitialspace = True
             reader = csv.DictReader(f, dialect=dialect)
             converter = CsvConverter.make_converter(
@@ -206,10 +202,7 @@ class CsvSynchronizer(Synchronizer):
                 date_format=self.date_format,
             )
             # Create a new reader in case the converter modified the dialect
-            if not (has_bom):
-                f.seek(0)
-            else:
-                f.seek(3)
+            f.seek(0)
             reader = csv.DictReader(f, dialect=dialect)
             return [
                 converter.convert(row)
