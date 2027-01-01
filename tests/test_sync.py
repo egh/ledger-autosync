@@ -115,3 +115,15 @@ def test_paypal_partial_sync():
     ledger = Ledger(os.path.join("fixtures", "paypal.lgr"))
     sync = CsvSynchronizer(ledger)
     assert 1 == len(sync.parse_file(os.path.join("fixtures", "paypal.csv")))
+
+
+def test_paypal_csv_with_utf8_bom(tmp_path):
+    path = tmp_path / "paypal.csv"
+    path.write_text(
+        '"Date",Name,Type,Status,Amount\n' "01/02/2024,Café,Payment,Completed,-12.34\n",
+        encoding="utf-8-sig",
+    )
+
+    (transaction,) = CsvSynchronizer(None).parse_file(path)
+    assert transaction.date.day == 2
+    assert "Café" in transaction.payee
