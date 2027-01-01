@@ -137,6 +137,12 @@ def test_mk_amount_alternate():
     assert converter.mk_amount(row) == Amount(Decimal("12.34"), "USD")
 
 
+def test_mk_amount_alternate_thousands_separator():
+    converter = PaypalAlternateConverter(None)
+    row = {"Currency": "USD", "Amount": "-1,234.56"}
+    assert converter.mk_amount(row) == Amount(Decimal("-1234.56"), "USD")
+
+
 @pytest.mark.csv_file("amazon.csv")
 def test_amazon_format(reader, converter):
     assert type(converter) == AmazonConverter
@@ -163,6 +169,13 @@ def test_amazon2_format(reader, converter):
     Expenses:Misc                                          -$9.99
 """
     )
+
+
+@pytest.mark.csv_file("amazon.csv")
+def test_amazon_thousands_separator(reader, converter):
+    row = next(reader)
+    row["Item Total"] = "$1,299.00"
+    assert converter.mk_amount(row) == Amount(Decimal("1299.00"), "$")
 
 
 @pytest.mark.csv_file("mint.csv")
