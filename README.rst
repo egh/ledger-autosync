@@ -115,6 +115,19 @@ banking:
 
     $ ofxclient
 
+If OFX Home is unavailable, you can search a local fi.cfg file instead.
+Install ledger-autosync[ofxtools] to use the bundled directory, or pass
+--fi-cfg PATH with either command::
+
+    ledger-autosync --ofx-search "Example Bank"
+    ledger-autosync --ofx-institution KEY --ofxclient-template
+
+Replace KEY with the first column of a search result. The second
+command prints the profile and a sample checking account section.
+Verify the endpoint and account details with your bank before using
+the section. Directory entries may be incomplete or outdated.
+Lookup does not contact your bank or modify your configuration.
+
 When you have added your institution, quit ofxclient.
 
 (At least one user has reported being signed up for a pay service by

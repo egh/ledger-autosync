@@ -21,6 +21,7 @@
 
 
 import argparse
+import configparser
 import importlib.util
 import logging
 import os
@@ -413,9 +414,71 @@ transactions",
         default=True,
         help="disable inference of offset account from payee",
     )
+    lookup = parser.add_mutually_exclusive_group()
+    lookup.add_argument(
+        "--ofx-search",
+        metavar="QUERY",
+        default=None,
+        help="search bundled ofxtools fi.cfg for institutions (ofxhome.com alternative)",
+    )
+    lookup.add_argument(
+        "--ofx-institution",
+        metavar="KEY",
+        default=None,
+        help="show OFX connection settings for an fi.cfg institution key",
+    )
+    parser.add_argument(
+        "--fi-cfg",
+        type=str,
+        default=None,
+        help="path to ofxtools fi.cfg (defaults to ofxtools package data)",
+    )
+    parser.add_argument(
+        "--ofxclient-template",
+        action="store_true",
+        default=False,
+        help="with --ofx-institution, print an ofxclient.ini section template",
+    )
     args = parser.parse_args(args)
     if sys.argv[0][-16:] == "hledger-autosync":
         args.hledger = True
+
+    if args.ofxclient_template and args.ofx_institution is None:
+        parser.error("--ofxclient-template requires --ofx-institution")
+    if args.fi_cfg and args.ofx_search is None and args.ofx_institution is None:
+        parser.error("--fi-cfg requires --ofx-search or --ofx-institution")
+
+    if args.ofx_search is not None or args.ofx_institution is not None:
+        from ledgerautosync.ofx_institutions import (
+            format_ofxclient_template,
+            format_profile_text,
+            institution_profile,
+            require_fi_cfg_path,
+            search_institutions,
+        )
+
+        try:
+            fi_path = require_fi_cfg_path(args.fi_cfg)
+            if args.ofx_search is not None:
+                for profile in search_institutions(args.ofx_search, fi_path):
+                    print(f"{profile.key}\t{profile.display_name}")
+                return
+            profile = institution_profile(args.ofx_institution, fi_path)
+        except KeyError:
+            parser.error(f"unknown OFX institution: {args.ofx_institution}")
+        except (OSError, RuntimeError, configparser.Error) as exc:
+            parser.error(str(exc))
+        print(format_profile_text(profile))
+        if args.ofxclient_template:
+            print()
+            print(
+                format_ofxclient_template(
+                    profile,
+                    ledger_account="Assets:Checking:Example",
+                    account_number="0000000000",
+                )
+            )
+        return
 
     ledger_file = None
     if args.ledger and args.no_ledger:

@@ -627,6 +627,16 @@ lxml = "*"
 six = "*"
 
 [[package]]
+name = "ofxtools"
+version = "0.9.5"
+description = "Library for working with Open Financial Exchange (OFX) data"
+optional = true
+python-versions = ">=3.8"
+files = [
+    {file = "ofxtools-0.9.5.tar.gz", hash = "sha256:682a516bfa5ccad0f9551c17cc2cf155422f9f5f85a341cfb4911b324de46045"},
+]
+
+[[package]]
 name = "packaging"
 version = "24.1"
 description = "Core utilities for Python packages"
@@ -797,7 +807,10 @@ files = [
 doc = ["furo", "jaraco.packaging (>=9.3)", "jaraco.tidelift (>=1.4)", "rst.linker (>=1.9)", "sphinx (>=3.5)", "sphinx-lint"]
 test = ["big-O", "importlib-resources", "jaraco.functools", "jaraco.itertools", "jaraco.test", "more-itertools", "pytest (>=6,!=8.1.*)", "pytest-checkdocs (>=2.4)", "pytest-cov", "pytest-enabler (>=2.2)", "pytest-ignore-flaky", "pytest-mypy", "pytest-ruff (>=0.2.1)"]
 
+[extras]
+ofxtools = ["ofxtools"]
+
 [metadata]
 lock-version = "2.0"
 python-versions = ">=3.8"
-content-hash = "cab92d8eb0faa0230ebc1877f0648eb5b4196c277ee99a2e3f66ebc6f641b06f"
+content-hash = "a8079bacf06d79df636c3f6903775d866d84a16c8ca3c1fcffeef59a3259898b"
