@@ -744,7 +744,7 @@ class PaypalAlternateConverter(CsvConverter):
         if "Currency" in row:
             currency = row["Currency"]
         return Amount(
-            Decimal(re.sub(r"\$", "", row["Amount"])), currency, reverse=reverse
+            Decimal(re.sub(r"[$,]", "", row["Amount"])), currency, reverse=reverse
         )
 
     def convert(self, row):
@@ -785,7 +785,7 @@ class AmazonConverter(CsvConverter):
         if currency == "USD":
             currency = "$"
         return Amount(
-            Decimal(re.sub(r"\$", "", row["Item Total"])), currency, reverse=reverse
+            Decimal(re.sub(r"[$,]", "", row["Item Total"])), currency, reverse=reverse
         )
 
     def get_csv_id(self, row):
